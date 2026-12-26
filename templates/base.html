@@ -307,6 +307,49 @@
       transform: translateY(-2px);
     }
 
+    <!-- Responsive Page Helpers (Phone & Laptop) -->
+    .hero-split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .two-col-responsive {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .contact-grid-responsive {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .hero-split-grid,
+      .two-col-responsive,
+      .contact-grid-responsive {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+      }
+      .hero-title-responsive {
+        font-size: 2.2rem !important;
+      }
+      .hero-img-responsive {
+        height: 280px !important;
+      }
+      .hero-floating-badge {
+        position: static !important;
+        margin-top: 1rem;
+      }
+      .floating-whatsapp-btn {
+        bottom: 16px;
+        right: 16px;
+        padding: 10px 16px;
+        font-size: 14px;
+      }
+    }
     /* Senior-Friendly Mobile Drawer */
     .menu-toggle {
       display: none;
@@ -322,7 +365,8 @@
       gap: 0.4rem;
     }
     @media (max-width: 1100px) {
-      .menu-toggle {
+      /* Senior-Friendly Mobile Drawer */
+    .menu-toggle {
         display: inline-flex;
       }
       .nav-menu {
