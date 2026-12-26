@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Terms & Conditions | {{ site_settings.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container container-narrow">
+    <span class="section-subtitle">Legal Agreement</span>
+    <h1 style="font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--color-navy);">Terms & Conditions</h1>
+    <p style="color: #8898aa; font-size: 0.9rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--color-border); padding-bottom: 1rem;">
+      Last Updated: November 2026
+    </p>
+
+    <div style="font-size: 1rem; color: #202b38; line-height: 1.8;">
+      <h3 style="font-size: 1.35rem; margin: 1.5rem 0 0.75rem; color: var(--color-navy);">1. Nature of Consultancy Services</h3>
+      <p>
+        {{ site_settings.company_name }} is an independent consulting firm that provides advisory, documentation assistance, regulatory compliance reviews, and portal orientation for public and private procurement tenders in India. We do not operate as an automated bid submitter or an official government department.
+      </p>
+
+      <h3 style="font-size: 1.35rem; margin: 1.5rem 0 0.75rem; color: var(--color-navy);">2. Disclaimer of Government Affiliation</h3>
+      <p>
+        {{ site_settings.company_name }} is <strong>not affiliated with, associated with, or endorsed by</strong> the Government of India, the Government e-Marketplace (GeM), the Central Public Procurement Portal (CPPP), or any municipal, state, or defense procurement entity. All portal names, logos, and trademarks mentioned belong to their respective statutory authorities and are referenced strictly for educational, informational, and identification purposes.
+      </p>
+
+      <h3 style="font-size: 1.35rem; margin: 1.5rem 0 0.75rem; color: var(--color-navy);">3. No Guarantee of Tender Awards</h3>
+      <p>
+        {{ site_settings.company_name }} provides professional assistance aimed at maximizing procedural compliance and zero technical disqualifications. We explicitly <strong>do not guarantee tender wins, contract awards, or L1 outcomes</strong>. Tender awarding decisions rest solely within the statutory discretion and technical/financial evaluation criteria of the respective government buyer organization.
+      </p>
+
+      <h3 style="font-size: 1.35rem; margin: 1.5rem 0 0.75rem; color: var(--color-navy);">4. Limitations of Liability</h3>
+      <p>
+        In no event shall {{ site_settings.company_name }} or its consultants be held liable for any indirect or consequential damages resulting from portal server downtime, rejection of bids by tender committees, changes in public procurement regulations, or late submission due to internet gateway failures.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

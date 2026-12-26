@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Blog & Insights | {{ site_settings.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section-sm" style="background: linear-gradient(180deg, var(--color-white) 0%, var(--color-light-blue) 100%); border-bottom: 1px solid var(--color-border);">
+  <div class="container" style="text-align: center;">
+    <span class="section-subtitle">Knowledge & Updates</span>
+    <h1 style="font-size: 2.75rem; margin-bottom: 1rem;">Our Blog & Insights</h1>
+    <p style="max-width: 680px; margin: 0 auto; font-size: 1.15rem; color: var(--color-text-muted);">
+      Insights, procedural guidelines, and regulatory updates to help Indian businesses navigate government procurement effectively.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    
+    <!-- Category Filter Pills -->
+    <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3.5rem;">
+      <a href="{% url 'blog' %}" class="btn btn-sm {% if selected_category == 'all' %}btn-primary{% else %}btn-outline{% endif %}">
+        All Topics
+      </a>
+      {% for cat in categories %}
+        <a href="{% url 'blog' %}?category={{ cat }}" class="btn btn-sm {% if selected_category == cat %}btn-primary{% else %}btn-outline{% endif %}">
+          {{ cat }}
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="blog-grid">
+      {% for blog in blogs %}
+        <article class="blog-card">
+          <img src="{{ blog.image }}" alt="{{ blog.title }}" class="blog-card-img">
+          <div class="blog-card-body">
+            <span class="blog-category">{{ blog.category }}</span>
+            <h3 class="blog-card-title">{{ blog.title }}</h3>
+            <p class="blog-card-desc">{{ blog.short_description }}</p>
+            <div class="blog-meta-footer">
+              <span>{{ blog.published_date }}</span>
+              <a href="{% url 'blog_detail' blog.slug %}" style="font-weight: 600;">Read Article &rarr;</a>
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <p style="text-align: center; grid-column: span 3; color: #8898aa;">No articles found in this category.</p>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

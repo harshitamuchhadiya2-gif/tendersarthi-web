@@ -1,0 +1,317 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Services & Complete Tender Support | {{ site_settings.company_name }}{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section style="background: radial-gradient(circle at 50% 10%, rgba(13, 148, 136, 0.08) 0%, rgba(248, 250, 252, 1) 70%); padding: 4.5rem 0 3.5rem 0; border-bottom: 1px solid #e2e8f0;">
+  <div class="container" style="text-align: center; max-width: 860px;">
+    <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: #f0fdfa; border: 1px solid #ccfbf1; color: #0d9488; padding: 0.4rem 1.25rem; border-radius: 50px; font-weight: 700; font-size: 0.88rem; margin-bottom: 1.25rem;">
+      Complete Lifecycle Support Architecture
+    </div>
+    <h1 style="font-size: 3rem; margin-bottom: 1rem; color: #0f172a; font-weight: 800; letter-spacing: -0.02em;">
+      Our Comprehensive Tender Services
+    </h1>
+    <p style="font-size: 1.2rem; color: #475569; line-height: 1.7; margin: 0 auto 1.5rem auto;">
+      From basic registrations and daily tender searching to technical document preparation, online portal bidding, and post-submission awards — get complete support under one roof.
+    </p>
+    <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+      <a href="#win-bids" class="btn btn-outline btn-sm" style="font-weight: 700;">1. Win Bids</a>
+      <a href="#plan-comply" class="btn btn-outline btn-sm" style="font-weight: 700;">2. Plan & Comply</a>
+      <a href="#deliver-learn" class="btn btn-outline btn-sm" style="font-weight: 700;">3. Deliver & Learn</a>
+      <a href="#packages" class="btn btn-primary btn-sm" style="font-weight: 700;">Support Packages</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: WIN BIDS -->
+<section id="win-bids" style="padding: 5rem 0; background: #ffffff;">
+  <div class="container">
+    <div style="margin-bottom: 3rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 1rem;">
+      <span style="color: #0d9488; font-weight: 800; font-size: 0.88rem; text-transform: uppercase;">Category 01</span>
+      <h2 style="font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-top: 0.25rem; margin-bottom: 0.5rem;">
+        Win Bids — Pipeline, Preparation & Submission
+      </h2>
+      <p style="font-size: 1.08rem; color: #64748b; margin: 0;">
+        Core bidding execution services to ensure your proposals are technically responsive, compliant, and submitted ahead of time.
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+      <!-- Service: Tender Registration -->
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div style="width: 50px; height: 50px; border-radius: 10px; background: #f0fdfa; color: #0d9488; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+          </div>
+          <h3 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 0.65rem;">Tender Registration Services</h3>
+          <p style="font-size: 1rem; color: #475569; line-height: 1.65; margin-bottom: 1.25rem;">
+            GeM Portal Registration, E-Tender Portal Setup, Vendor Registration, Contractor Registration, MSME / Udyam Certification, Startup Assistance, Class-3 DSC Issuance & Renewal, PAN & GST Assistance, Firm Registration.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+          <a href="https://wa.me/{{ site_settings.whatsapp|cut:'+'|cut:' ' }}?text=Hello%20TenderSarthi%2C%20I%20need%20help%20with%20Tender%20Registration." target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm" style="flex: 1; justify-content: center; background: #25d366; border-color: #25d366; color: #ffffff; font-weight: 700;">
+            WhatsApp Us
+          </a>
+          <a href="{% url 'contact' %}?service=Tender-Registration-Services" class="btn btn-outline btn-sm">Enquire &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Service: Tender Document Preparation -->
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div style="width: 50px; height: 50px; border-radius: 10px; background: #f0fdfa; color: #0d9488; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          </div>
+          <h3 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 0.65rem;">Tender Document Preparation</h3>
+          <p style="font-size: 1rem; color: #475569; line-height: 1.65; margin-bottom: 1.25rem;">
+            Tender Document Preparation, Verification, Folder Arrangement, Technical Bid Preparation, Financial Bid Preparation, BOQ Preparation, EMD Calculation, Experience Certificate Assistance, Affidavits, Undertakings, and Checklist.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+          <a href="https://wa.me/{{ site_settings.whatsapp|cut:'+'|cut:' ' }}?text=Hello%20TenderSarthi%2C%20I%20need%20help%20with%20Tender%20Document%20Preparation." target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm" style="flex: 1; justify-content: center; background: #25d366; border-color: #25d366; color: #ffffff; font-weight: 700;">
+            WhatsApp Us
+          </a>
+          <a href="{% url 'contact' %}?service=Tender-Document-Services" class="btn btn-outline btn-sm">Enquire &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Service: Tender Bidding Services -->
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div style="width: 50px; height: 50px; border-radius: 10px; background: #f0fdfa; color: #0d9488; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+          </div>
+          <h3 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 0.65rem;">Online Tender Bidding & Submission</h3>
+          <p style="font-size: 1rem; color: #475569; line-height: 1.65; margin-bottom: 1.25rem;">
+            Online Tender Filling, Technical & Financial Bid Upload, BOQ Filling, EMD & Fee Payment Assistance, Bid Submission, Corrigendum Incorporation, Reverse Auction Support, L1 Bid Analysis, and Submission Confirmation.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+          <a href="https://wa.me/{{ site_settings.whatsapp|cut:'+'|cut:' ' }}?text=Hello%20TenderSarthi%2C%20I%20need%20help%20with%20Online%20Tender%20Bidding." target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm" style="flex: 1; justify-content: center; background: #25d366; border-color: #25d366; color: #ffffff; font-weight: 700;">
+            WhatsApp Us
+          </a>
+          <a href="{% url 'contact' %}?service=Tender-Bidding-Services" class="btn btn-outline btn-sm">Enquire &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: PLAN & COMPLY -->
+<section id="plan-comply" style="padding: 5rem 0; background: #f8fafc; border-top: 1px solid #e2e8f0;">
+  <div class="container">
+    <div style="margin-bottom: 3rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 1rem;">
+      <span style="color: #0284c7; font-weight: 800; font-size: 0.88rem; text-transform: uppercase;">Category 02</span>
+      <h2 style="font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-top: 0.25rem; margin-bottom: 0.5rem;">
+        Plan & Comply — Procurement Strategy & Risk Review
+      </h2>
+      <p style="font-size: 1.08rem; color: #64748b; margin: 0;">
+        Intelligence to find the right bids, map statutory exemptions under GFR 173, and mitigate legal compliance risks.
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+      <!-- Service: Tender Searching -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 16px rgba(15,23,42,0.04);">
+        <div>
+          <div style="width: 50px; height: 50px; border-radius: 10px; background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </div>
+          <h3 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 0.65rem;">Tender Searching & Alert Services</h3>
+          <p style="font-size: 1rem; color: #475569; line-height: 1.65; margin-bottom: 1.25rem;">
+            Daily Tender Searching, Department-Wise, State-Wise, Central Government, Private Company, and Product-Wise Tender Search. Relevant Opportunity Shortlisting, Eligibility Checking, and Tender Document Download.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+          <a href="https://wa.me/{{ site_settings.whatsapp|cut:'+'|cut:' ' }}?text=Hello%20TenderSarthi%2C%20I%20need%20Daily%20Tender%20Searching%20Alerts." target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm" style="flex: 1; justify-content: center; background: #25d366; border-color: #25d366; color: #ffffff; font-weight: 700;">
+            WhatsApp Us
+          </a>
+          <a href="{% url 'contact' %}?service=Tender-Searching-Services" class="btn btn-outline btn-sm">Enquire &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Service: Specialized Procurement Advisory -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 16px rgba(15,23,42,0.04);">
+        <div>
+          <div style="width: 50px; height: 50px; border-radius: 10px; background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          </div>
+          <h3 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 0.65rem;">Special Consultancy & Compliance</h3>
+          <p style="font-size: 1rem; color: #475569; line-height: 1.65; margin-bottom: 1.25rem;">
+            Tender Eligibility Consultancy, Tender Risk Analysis, Competitor Price Analysis, L1 Price Strategy, Tender Participation Consultancy, Government Department Vendor Registration, and Rejection Reason Analysis.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+          <a href="https://wa.me/{{ site_settings.whatsapp|cut:'+'|cut:' ' }}?text=Hello%20TenderSarthi%2C%20I%20need%20Specialized%20Procurement%20Advisory." target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm" style="flex: 1; justify-content: center; background: #25d366; border-color: #25d366; color: #ffffff; font-weight: 700;">
+            WhatsApp Us
+          </a>
+          <a href="{% url 'contact' %}?service=Special-Consultancy-Services" class="btn btn-outline btn-sm">Enquire &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: DELIVER & LEARN -->
+<section id="deliver-learn" style="padding: 5rem 0; background: #ffffff; border-top: 1px solid #e2e8f0;">
+  <div class="container">
+    <div style="margin-bottom: 3rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 1rem;">
+      <span style="color: #b45309; font-weight: 800; font-size: 0.88rem; text-transform: uppercase;">Category 03</span>
+      <h2 style="font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-top: 0.25rem; margin-bottom: 0.5rem;">
+        Deliver & Learn — Post-Submission Support & Marketplace
+      </h2>
+      <p style="font-size: 1.08rem; color: #64748b; margin: 0;">
+        We don't abandon you after submission. We guide you through evaluations, query replies, LOA issuance, and GeM execution.
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+      <!-- Service: After Tender Submission -->
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div style="width: 50px; height: 50px; border-radius: 10px; background: #fef3c7; color: #b45309; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <h3 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 0.65rem;">After Tender Submission Services</h3>
+          <p style="font-size: 1rem; color: #475569; line-height: 1.65; margin-bottom: 1.25rem;">
+            Tender Status Tracking, Technical Evaluation Tracking, Financial Evaluation Tracking, Query & Clarification Reply Drafting, Document Resubmission, Corrigendum Checking, LOA Assistance, and Contract Agreement Documentation.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+          <a href="https://wa.me/{{ site_settings.whatsapp|cut:'+'|cut:' ' }}?text=Hello%20TenderSarthi%2C%20I%20need%20Post-Submission%20Tender%20Support." target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm" style="flex: 1; justify-content: center; background: #25d366; border-color: #25d366; color: #ffffff; font-weight: 700;">
+            WhatsApp Us
+          </a>
+          <a href="{% url 'contact' %}?service=After-Tender-Submission-Services" class="btn btn-outline btn-sm">Enquire &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Service: GeM Portal Solutions -->
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div style="width: 50px; height: 50px; border-radius: 10px; background: #fef3c7; color: #b45309; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+          </div>
+          <h3 style="font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 0.65rem;">GeM Portal Complete Solutions</h3>
+          <p style="font-size: 1rem; color: #475569; line-height: 1.65; margin-bottom: 1.25rem;">
+            GeM Seller Registration, Product Listing, Service Listing, Catalogue Management, Product Pricing Assistance, GeM Bid & RA Participation, Order Management, GeM Invoice Assistance, and Vendor Profile Assessment.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+          <a href="https://wa.me/{{ site_settings.whatsapp|cut:'+'|cut:' ' }}?text=Hello%20TenderSarthi%2C%20I%20need%20GeM%20Portal%20Services." target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm" style="flex: 1; justify-content: center; background: #25d366; border-color: #25d366; color: #ffffff; font-weight: 700;">
+            WhatsApp Us
+          </a>
+          <a href="{% url 'contact' %}?service=GeM-Portal-Services" class="btn btn-outline btn-sm">Enquire &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: 4 COMPREHENSIVE PACKAGES (STRICTLY NO PRICES) -->
+<section id="packages" style="padding: 5.5rem 0; background: #f8fafc; border-top: 1px solid #e2e8f0;">
+  <div class="container">
+    <div style="text-align: center; max-width: 800px; margin: 0 auto 3.5rem auto;">
+      <span class="section-tag gold" style="background: #fef3c7; color: #b45309; font-weight: 700; padding: 0.4rem 1.25rem; border-radius: 50px; font-size: 0.88rem; text-transform: uppercase;">Service Packages</span>
+      <h2 style="font-size: 2.45rem; color: #0f172a; margin-top: 0.75rem; margin-bottom: 0.75rem; font-weight: 800;">
+        Support Packages for Every Stage
+      </h2>
+      <p style="font-size: 1.15rem; color: #64748b; line-height: 1.7;">
+        Clients can choose standalone assistance or comprehensive packages based on bidding volume and complexity.
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.75rem;">
+      <!-- Basic -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 2.25rem 1.75rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 16px rgba(15,23,42,0.04);">
+        <div>
+          <span style="color: #0d9488; font-weight: 800; font-size: 0.85rem; text-transform: uppercase;">Package 01</span>
+          <h3 style="font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 0.25rem; margin-bottom: 0.65rem;">Basic Package</h3>
+          <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 1.5rem;">Tender search, notification alerts, and basic qualification check.</p>
+          
+          <ul style="list-style: none; padding: 0; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <li style="display: flex; gap: 0.65rem; font-size: 0.95rem; color: #334155;"><svg width="18" height="18" fill="none" stroke="#059669" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Daily Tender Searching</li>
+            <li style="display: flex; gap: 0.65rem; font-size: 0.95rem; color: #334155;"><svg width="18" height="18" fill="none" stroke="#059669" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Tender Eligibility Scrutiny</li>
+            <li style="display: flex; gap: 0.65rem; font-size: 0.95rem; color: #334155;"><svg width="18" height="18" fill="none" stroke="#059669" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Eligibility Document Checklist</li>
+            <li style="display: flex; gap: 0.65rem; font-size: 0.95rem; color: #334155;"><svg width="18" height="18" fill="none" stroke="#059669" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Official Tender Document Download</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/{{ site_settings.whatsapp|cut:'+'|cut:' ' }}?text=Hello%20TenderSarthi%2C%20I%20want%20to%20inquire%20about%20Basic%20Package." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%; justify-content: center; font-weight: 700;">Inquire Basic Package</a>
+      </div>
+
+      <!-- Standard -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 2.25rem 1.75rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 16px rgba(15,23,42,0.04);">
+        <div>
+          <span style="color: #0284c7; font-weight: 800; font-size: 0.85rem; text-transform: uppercase;">Package 02</span>
+          <h3 style="font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 0.25rem; margin-bottom: 0.65rem;">Standard Package</h3>
+          <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 1.5rem;">Tender search, complete document compilation, and BOQ preparation.</p>
+          
+          <ul style="list-style: none; padding: 0; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <li style="display: flex; gap: 0.65rem; font-size: 0.95rem; color: #334155;"><svg width="18" height="18" fill="none" stroke="#059669" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>All Basic Package Features</li>
+            <li style="display: flex; gap: 0.65rem; font-size: 0.95rem; color: #334155;"><svg width="18" height="18" fill="none" stroke="#059669" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Technical Bid Preparation</li>
+            <li style="display: flex; gap: 0.65rem; font-size: 0.95rem; color: #334155;"><svg width="18" height="18" fill="none" stroke="#059669" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>BOQ Structuring & Financial Verification</li>
+            <li style="display: flex; gap: 0.65rem; font-size: 0.95rem; color: #334155;"><svg width="18" height="18" fill="none" stroke="#059669" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Affidavit & Undertaking Drafting</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/{{ site_settings.whatsapp|cut:'+'|cut:' ' }}?text=Hello%20TenderSarthi%2C%20I%20want%20to%20inquire%20about%20Standard%20Package." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%; justify-content: center; font-weight: 700;">Inquire Standard Package</a>
+      </div>
+
+      <!-- Premium -->
+      <div style="background: #ffffff; border: 2px solid #0d9488; border-radius: 14px; padding: 2.25rem 1.75rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 30px rgba(13,148,136,0.12); position: relative;">
+        <span style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #0d9488; color: #ffffff; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; padding: 0.25rem 1rem; border-radius: 50px;">Most Popular</span>
+        <div>
+          <span style="color: #0d9488; font-weight: 800; font-size: 0.85rem; text-transform: uppercase;">Package 03</span>
+          <h3 style="font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 0.25rem; margin-bottom: 0.65rem;">Premium Package</h3>
+          <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 1.5rem;">Complete tender filling, token signing, and monitored portal submission.</p>
+          
+          <ul style="list-style: none; padding: 0; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <li style="display: flex; gap: 0.65rem; font-size: 0.95rem; color: #334155;"><svg width="18" height="18" fill="none" stroke="#059669" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Complete Technical & Financial Envelope</li>
+            <li style="display: flex; gap: 0.65rem; font-size: 0.95rem; color: #334155;"><svg width="18" height="18" fill="none" stroke="#059669" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Online Tender Filling & Submission</li>
+            <li style="display: flex; gap: 0.65rem; font-size: 0.95rem; color: #334155;"><svg width="18" height="18" fill="none" stroke="#059669" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Corrigendum Checking & Incorporation</li>
+            <li style="display: flex; gap: 0.65rem; font-size: 0.95rem; color: #334155;"><svg width="18" height="18" fill="none" stroke="#059669" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Submission Confirmation & Audit Record</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/{{ site_settings.whatsapp|cut:'+'|cut:' ' }}?text=Hello%20TenderSarthi%2C%20I%20want%20to%20inquire%20about%20Premium%20Package." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; justify-content: center; font-weight: 700;">Inquire Premium Package</a>
+      </div>
+
+      <!-- Business Partner -->
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 2.25rem 1.75rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 16px rgba(15,23,42,0.04);">
+        <div>
+          <span style="color: #b45309; font-weight: 800; font-size: 0.85rem; text-transform: uppercase;">Package 04</span>
+          <h3 style="font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 0.25rem; margin-bottom: 0.65rem;">Business Partner</h3>
+          <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 1.5rem;">Dedicated monthly retainer advisory for active contractors and manufacturers.</p>
+          
+          <ul style="list-style: none; padding: 0; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <li style="display: flex; gap: 0.65rem; font-size: 0.95rem; color: #334155;"><svg width="18" height="18" fill="none" stroke="#059669" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Monthly Dedicated Tender Discovery</li>
+            <li style="display: flex; gap: 0.65rem; font-size: 0.95rem; color: #334155;"><svg width="18" height="18" fill="none" stroke="#059669" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Multiple Bid Submission Support</li>
+            <li style="display: flex; gap: 0.65rem; font-size: 0.95rem; color: #334155;"><svg width="18" height="18" fill="none" stroke="#059669" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Post-Submission Tracking & LOA Support</li>
+            <li style="display: flex; gap: 0.65rem; font-size: 0.95rem; color: #334155;"><svg width="18" height="18" fill="none" stroke="#059669" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>Priority WhatsApp & Direct Advisory Desk</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/{{ site_settings.whatsapp|cut:'+'|cut:' ' }}?text=Hello%20TenderSarthi%2C%20I%20want%20to%20inquire%20about%20Business%20Partner%20Retainer." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%; justify-content: center; font-weight: 700;">Inquire Partner Package</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALLOUT ADVISORY BANNER -->
+<section style="padding: 4.5rem 0; background: #0f172a; color: #ffffff;">
+  <div class="container" style="text-align: center; max-width: 780px;">
+    <h2 style="font-size: 2.2rem; color: #ffffff; margin-bottom: 1rem; font-weight: 800;">
+      Need Help Deciding Which Service Fits Your Needs?
+    </h2>
+    <p style="font-size: 1.12rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 2rem;">
+      Speak directly with a senior tender consultant. We will review your upcoming tenders and guide you with the exact documentation needed.
+    </p>
+    <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+      <a href="tel:{{ site_settings.phone }}" class="btn btn-gold" style="font-size: 1.05rem; padding: 0.95rem 2rem; font-weight: 700;">
+        Direct Line: {{ site_settings.phone }}
+      </a>
+      <a href="https://wa.me/{{ site_settings.whatsapp|cut:'+'|cut:' ' }}?text=Hello%20TenderSarthi%20Team%2C%20please%20help%20me%20choose%20the%20right%20tender%20service." target="_blank" rel="noopener noreferrer" class="btn btn-teal" style="background: #25d366; border-color: #25d366; color: #ffffff; font-size: 1.05rem; padding: 0.95rem 2rem; font-weight: 700;">
+        WhatsApp 24/7 Guidance
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

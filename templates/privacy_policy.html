@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Privacy Policy | {{ site_settings.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container container-narrow">
+    <span class="section-subtitle">Legal & Compliance</span>
+    <h1 style="font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--color-navy);">Privacy Policy</h1>
+    <p style="color: #8898aa; font-size: 0.9rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--color-border); padding-bottom: 1rem;">
+      Last Updated: November 2026
+    </p>
+
+    <div style="font-size: 1rem; color: #202b38; line-height: 1.8;">
+      <h3 style="font-size: 1.35rem; margin: 1.5rem 0 0.75rem; color: var(--color-navy);">1. Acceptance of Terms</h3>
+      <p>
+        At {{ site_settings.company_name }}, we recognize that your corporate data, financial turnover information, and bidding strategies are highly sensitive commercial assets. This Privacy Policy details how {{ site_settings.company_name }} ("we", "us", or "our") collects, uses, protects, and handles personal and corporate information when you use our website and consultancy services.
+      </p>
+
+      <h3 style="font-size: 1.35rem; margin: 1.5rem 0 0.75rem; color: var(--color-navy);">2. Information We Collect</h3>
+      <p>When you request consultation, subscribe to tender updates, or submit inquiries, we may collect:</p>
+      <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; color: #5e6d82;">
+        <li>Authorized contact person's name, designation, and telephone number</li>
+        <li>Corporate email address and official company details</li>
+        <li>GSTIN, PAN, and registered business addresses for eligibility verification</li>
+        <li>Specific tender numbers or categories of interest</li>
+      </ul>
+
+      <h3 style="font-size: 1.35rem; margin: 1.5rem 0 0.75rem; color: var(--color-navy);">3. How We Use Your Information</h3>
+      <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; color: #5e6d82;">
+        <li>Respond to consultation requests and evaluate tender qualification suitability</li>
+        <li>Communicate critical tender deadlines, corrigendum notifications, and portal updates</li>
+        <li>Facilitate GeM seller verification and MSME Udyam applications with official authorities</li>
+        <li>Maintain confidential communication between our advisory team and your authorized officers</li>
+      </ul>
+
+      <h3 style="font-size: 1.35rem; margin: 1.5rem 0 0.75rem; color: var(--color-navy);">4. Data Protection & Confidentiality</h3>
+      <p>
+        We enforce strict organizational and technical measures to protect submitted documents against unauthorized access, loss, or disclosure. Commercial bid details, pricing formulas, and proprietary client documents are never exposed to third parties, competitors, or marketing brokers.
+      </p>
+
+      <h3 style="font-size: 1.35rem; margin: 1.5rem 0 0.75rem; color: var(--color-navy);">5. Contacting Our Data Officer</h3>
+      <p>
+        If you have questions regarding this Privacy Policy or wish to modify or delete your contact records, please contact our administrative desk at <a href="mailto:{{ site_settings.email }}" style="color: var(--color-teal); font-weight: 600;">{{ site_settings.email }}</a>.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

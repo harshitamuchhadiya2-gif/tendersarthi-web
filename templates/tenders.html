@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Latest Government Tenders | {{ site_settings.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section-sm" style="background: linear-gradient(180deg, var(--color-white) 0%, var(--color-light-blue) 100%); border-bottom: 1px solid var(--color-border);">
+  <div class="container" style="text-align: center;">
+    <span class="section-subtitle">Verified Opportunities</span>
+    <h1 style="font-size: 2.75rem; margin-bottom: 1rem;">Latest Government Tenders</h1>
+    <p style="max-width: 680px; margin: 0 auto; font-size: 1.15rem; color: var(--color-text-muted);">
+      Find the most recent government tenders across central and state departments. Filter by state, category, and department.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    
+    <!-- Search & Filters Box -->
+    <div class="tender-filters-box">
+      <form method="GET" action="{% url 'tenders' %}" class="tender-search-row">
+        <div class="search-input-wrap">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" name="search" class="form-control" placeholder="Search tenders by title, ref ID, department or city..." value="{{ search_query }}">
+        </div>
+
+        <div>
+          <select name="state" class="form-control select-control" onchange="this.form.submit()">
+            <option value="all">All States</option>
+            {% for st in states %}
+              <option value="{{ st }}" {% if selected_state == st %}selected{% endif %}>{{ st }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <select name="category" class="form-control select-control" onchange="this.form.submit()">
+            <option value="all">All Categories</option>
+            {% for cat in categories %}
+              <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem;">
+            Filter Tenders
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Notice Banner -->
+    <div style="background: var(--color-light-blue); padding: 1rem 1.5rem; border-radius: var(--radius-md); border-left: 4px solid var(--color-teal); margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+      <div style="font-size: 0.9rem; color: var(--color-text-main);">
+        <strong>Need guidance on any tender listed below?</strong> Click "View Details" to see qualification requirements or click "Consult on This" to connect with our team.
+      </div>
+      <a href="{% url 'contact' %}" class="btn btn-sm btn-teal">Ask a Consultant</a>
+    </div>
+
+    <!-- Tender Cards List (STRICTLY NO PRICES - USER INSTRUCTION) -->
+    <div class="tender-cards-list">
+      {% for tender in tenders %}
+        <div class="tender-card">
+          <div class="tender-card-details">
+            <div class="tender-card-meta">
+              <span class="badge {% if tender.status == 'Active Tender' %}badge-active{% else %}badge-closing{% endif %}">
+                <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:currentColor;"></span>
+                {{ tender.status }}
+              </span>
+              <span class="badge badge-department">{{ tender.category }}</span>
+              <span style="font-size: 0.8rem; color: #5e6d82; font-weight: 600;">Ref ID: {{ tender.tender_number }}</span>
+            </div>
+
+            <h3 class="tender-title">{{ tender.title }}</h3>
+
+            <div class="tender-info-row">
+              <span class="tender-info-item">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                {{ tender.organization }}
+              </span>
+              <span class="tender-info-item">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                {{ tender.location }}, {{ tender.state }}
+              </span>
+              <span class="tender-info-item">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                Closing Date: <strong>{{ tender.closing_date }}</strong>
+              </span>
+            </div>
+          </div>
+
+          <div class="tender-card-actions">
+            <button class="btn btn-primary btn-sm" onclick="openTenderModal('{{ tender.tender_number|escapejs }}', '{{ tender.title|escapejs }}', '{{ tender.organization|escapejs }}', '{{ tender.location|escapejs }}', '{{ tender.state|escapejs }}', '{{ tender.published_date|escapejs }}', '{{ tender.closing_date|escapejs }}', '{{ tender.status|escapejs }}', '{{ tender.description|escapejs }}', '{{ tender.official_url|escapejs }}', '{{ tender.requirements|escapejs }}')">
+              View Details &rarr;
+            </button>
+            <a href="https://wa.me/{{ site_settings.whatsapp|cut:'+'|cut:' ' }}?text=Hello%20Team%2C%20I%20want%20to%20consult%20for%20Tender%20Ref%3A%20{{ tender.tender_number|urlencode }}" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm" style="background: #25D366; border-color: #25D366; color: #FFFFFF; font-weight: 700; border-radius: 50px;">
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      {% empty %}
+        <div style="text-align: center; padding: 3rem 1.5rem; background: #fff; border-radius: 12px; border: 1px solid #e2e8f0;">
+          <p style="font-size: 1.1rem; color: #5e6d82; margin-bottom: 0.5rem; font-weight: 600;">No matching tenders found</p>
+          <p style="font-size: 0.9rem; color: #8898aa;">Try clearing your filters or search keywords to view available opportunities.</p>
+          <a href="{% url 'tenders' %}" class="btn btn-outline btn-sm" style="margin-top: 1rem;">Reset Filters</a>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

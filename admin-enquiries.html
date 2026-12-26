@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enquiry Management Portal | TenderSetu Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(13, 45, 76, 0.06);
+      border: 1px solid #e2e8f0;
+      margin-top: 1.5rem;
+    }
+    .admin-table th, .admin-table td {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+    }
+    .admin-table th {
+      background: #F1F6FC;
+      color: #0D2D4C;
+      font-weight: 700;
+      font-family: var(--font-heading);
+    }
+    .status-select {
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.825rem;
+      font-weight: 600;
+      background: #fff;
+    }
+  </style>
+</head>
+<body style="background: #F8FAFC;">
+
+  <!-- Admin Header -->
+  <header style="background: #0D2D4C; color: #FFFFFF; padding: 1.25rem 0;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <span style="font-size: 1.25rem; font-weight: 800; font-family: var(--font-heading);">
+          Tender<span style="color: #F4C542;">Setu</span>
+        </span>
+        <span style="background: rgba(255,255,255,0.15); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; text-transform: uppercase; font-weight: 700;">
+          Enquiry Management Portal
+        </span>
+      </div>
+      <div>
+        <a href="index.html" class="btn btn-outline-white btn-sm">
+          &larr; View Live Website
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Management Body -->
+  <main class="container" style="padding: 3rem 1.5rem 5rem 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <span class="section-subtitle">Lead Pipeline</span>
+        <h1 style="font-size: 2rem; color: #0D2D4C; margin-bottom: 0.5rem;">Client Consultation Inquiries</h1>
+        <p style="color: #5e6d82; margin-bottom: 0; font-size: 0.95rem;">
+          Inquiries submitted via the website contact form are saved and tracked in real-time.
+        </p>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem;">
+        <button id="add-sample-lead-btn" class="btn btn-outline btn-sm">Add Sample Inquiry</button>
+        <button id="clear-leads-btn" class="btn btn-sm" style="background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca;">Clear Inquiries</button>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 2rem;">
+      <div style="background: #fff; padding: 1.25rem; border-radius: 10px; border: 1px solid #e2e8f0;">
+        <span style="font-size: 0.8rem; color: #8898aa; text-transform: uppercase; font-weight: 700;">Total Received</span>
+        <div id="stat-total" style="font-size: 1.8rem; font-weight: 800; color: #0D2D4C;">0</div>
+      </div>
+      <div style="background: #fff; padding: 1.25rem; border-radius: 10px; border: 1px solid #e2e8f0;">
+        <span style="font-size: 0.8rem; color: #10b981; text-transform: uppercase; font-weight: 700;">New Leads</span>
+        <div id="stat-new" style="font-size: 1.8rem; font-weight: 800; color: #10b981;">0</div>
+      </div>
+      <div style="background: #fff; padding: 1.25rem; border-radius: 10px; border: 1px solid #e2e8f0;">
+        <span style="font-size: 0.8rem; color: #f59e0b; text-transform: uppercase; font-weight: 700;">In Progress</span>
+        <div id="stat-progress" style="font-size: 1.8rem; font-weight: 800; color: #f59e0b;">0</div>
+      </div>
+      <div style="background: #fff; padding: 1.25rem; border-radius: 10px; border: 1px solid #e2e8f0;">
+        <span style="font-size: 0.8rem; color: #0F8B8D; text-transform: uppercase; font-weight: 700;">Completed</span>
+        <div id="stat-completed" style="font-size: 1.8rem; font-weight: 800; color: #0F8B8D;">0</div>
+      </div>
+    </div>
+
+    <!-- Table Container -->
+    <div style="overflow-x: auto;">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Date / ID</th>
+            <th>Client Name</th>
+            <th>Company</th>
+            <th>Contact Details</th>
+            <th>Service Inquired</th>
+            <th>Status</th>
+            <th>Message / Notes</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="enquiry-table-body">
+          <!-- Injected via Script -->
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <script>
+    function getStoredEnquiries() {
+      return JSON.parse(localStorage.getItem('tendersetu_enquiries') || '[]');
+    }
+
+    function saveStoredEnquiries(enquiries) {
+      localStorage.setItem('tendersetu_enquiries', JSON.stringify(enquiries));
+      renderAdminTable();
+    }
+
+    function renderAdminTable() {
+      const enquiries = getStoredEnquiries();
+      const tbody = document.getElementById('enquiry-table-body');
+      
+      // Update stats
+      document.getElementById('stat-total').innerText = enquiries.length;
+      document.getElementById('stat-new').innerText = enquiries.filter(e => e.status === 'New').length;
+      document.getElementById('stat-progress').innerText = enquiries.filter(e => e.status === 'In Progress' || e.status === 'Contacted').length;
+      document.getElementById('stat-completed').innerText = enquiries.filter(e => e.status === 'Completed').length;
+
+      if (enquiries.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align: center; padding: 3rem; color: #8898aa;">
+              No inquiries logged yet. Fill out the contact form on <a href="contact.html" style="color: #0F8B8D; text-decoration: underline;">Contact Us</a> or click "Add Sample Inquiry" above.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = enquiries.map((enq, index) => `
+        <tr>
+          <td>
+            <div style="font-weight: 700; color: #0D2D4C; font-size: 0.85rem;">${enq.id || 'ENQ-0' + index}</div>
+            <div style="font-size: 0.75rem; color: #8898aa;">${enq.createdAt || 'Recent'}</div>
+          </td>
+          <td>
+            <strong>${enq.fullName}</strong>
+          </td>
+          <td>
+            <span style="color: #5e6d82;">${enq.company || 'N/A'}</span>
+          </td>
+          <td>
+            <div><a href="mailto:${enq.email}" style="color: #0F8B8D;">${enq.email}</a></div>
+            <div style="font-size: 0.8rem; color: #5e6d82;">${enq.phone}</div>
+          </td>
+          <td>
+            <span class="badge badge-department">${enq.service}</span>
+          </td>
+          <td>
+            <select class="status-select" onchange="updateStatus(${index}, this.value)">
+              <option value="New" ${enq.status === 'New' ? 'selected' : ''}>New</option>
+              <option value="Contacted" ${enq.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+              <option value="In Progress" ${enq.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+              <option value="Completed" ${enq.status === 'Completed' ? 'selected' : ''}>Completed</option>
+              <option value="Closed" ${enq.status === 'Closed' ? 'selected' : ''}>Closed</option>
+            </select>
+          </td>
+          <td style="max-width: 250px; font-size: 0.85rem; color: #5e6d82;">
+            ${enq.message}
+          </td>
+          <td>
+            <button onclick="deleteEnquiry(${index})" style="background: none; border: none; color: #ef4444; cursor: pointer; font-size: 0.8rem; font-weight: 600;">
+              Delete
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateStatus(index, newStatus) {
+      const enquiries = getStoredEnquiries();
+      if (enquiries[index]) {
+        enquiries[index].status = newStatus;
+        saveStoredEnquiries(enquiries);
+      }
+    }
+
+    function deleteEnquiry(index) {
+      if (confirm('Delete this inquiry from records?')) {
+        const enquiries = getStoredEnquiries();
+        enquiries.splice(index, 1);
+        saveStoredEnquiries(enquiries);
+      }
+    }
+
+    // Add demo lead
+    document.getElementById('add-sample-lead-btn').addEventListener('click', () => {
+      const sample = {
+        id: 'ENQ-' + Date.now().toString().slice(-5),
+        fullName: 'Vikramaditya Sharma',
+        company: 'Apex Precision Tools Pvt Ltd',
+        email: 'vikram@apexprecision.in',
+        phone: '+91 98250 12345',
+        service: 'Tender Participation Consultancy',
+        message: 'Requesting document scrutiny for tender Ref ID: GEM/2026/B/89210 regarding supply of IT equipment in Gujarat.',
+        status: 'New',
+        createdAt: new Date().toLocaleString()
+      };
+      const existing = getStoredEnquiries();
+      existing.unshift(sample);
+      saveStoredEnquiries(existing);
+    });
+
+    // Clear leads
+    document.getElementById('clear-leads-btn').addEventListener('click', () => {
+      if (confirm('Are you sure you want to clear all recorded inquiries?')) {
+        localStorage.removeItem('tendersetu_enquiries');
+        renderAdminTable();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Seed with initial sample if totally empty
+      if (getStoredEnquiries().length === 0) {
+        document.getElementById('add-sample-lead-btn').click();
+      } else {
+        renderAdminTable();
+      }
+    });
+  </script>
+</body>
+</html>

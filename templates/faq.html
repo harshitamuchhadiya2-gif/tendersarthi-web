@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Frequently Asked Questions | {{ site_settings.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section-sm" style="background: linear-gradient(180deg, var(--color-white) 0%, var(--color-light-blue) 100%); border-bottom: 1px solid var(--color-border);">
+  <div class="container" style="text-align: center;">
+    <span class="section-subtitle">Help Center</span>
+    <h1 style="font-size: 2.75rem; margin-bottom: 1rem;">Frequently Asked Questions</h1>
+    <p style="max-width: 680px; margin: 0 auto; font-size: 1.15rem; color: var(--color-text-muted);">
+      Clear, factual answers regarding government tender participation, GeM registrations, MSME policies, and consultancy services.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="faq-accordion">
+      {% for faq in faqs %}
+        <div class="accordion-item {% if forloop.first %}active{% endif %}">
+          <div class="accordion-header">
+            <h3 class="accordion-title">{{ faq.question }}</h3>
+            <div class="accordion-icon">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
+            </div>
+          </div>
+          <div class="accordion-body">
+            {{ faq.answer|linebreaks }}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Help CTA -->
+<section class="section section-alt" style="padding-bottom: 5rem;">
+  <div class="container" style="text-align: center;">
+    <h2 style="font-size: 2rem; margin-bottom: 0.75rem;">Have a Question Not Listed Here?</h2>
+    <p style="max-width: 600px; margin: 0 auto 2rem auto;">Our consultants are ready to answer your specific procurement inquiries and guide your business.</p>
+    <a href="{% url 'contact' %}" class="btn btn-primary">
+      Contact Our Advisory Team &rarr;
+    </a>
+  </div>
+</section>
+{% endblock %}

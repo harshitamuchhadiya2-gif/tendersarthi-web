@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Enquiry Submitted | {{ site_settings.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section" style="padding: 6.5rem 0; text-align: center; background: #ffffff;">
+  <div class="container container-narrow">
+    <div style="width: 86px; height: 86px; border-radius: 50%; background: #ecfdf5; color: #10b981; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.75rem auto;">
+      <svg width="46" height="46" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>
+    </div>
+    <h1 style="font-size: 2.6rem; color: #0f172a; margin-bottom: 1rem; font-weight: 800;">Enquiry Received Successfully!</h1>
+    <p style="color: #475569; font-size: 1.2rem; max-width: 620px; margin: 0 auto 2.25rem auto; line-height: 1.7;">
+      Thank you for contacting <strong>TenderSarthi</strong>. Your consultation request has been recorded. Our senior tender advisor will review your requirements and respond within 24 hours.
+    </p>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <a href="{% url 'home' %}" class="btn btn-outline" style="font-size: 1.05rem; padding: 0.85rem 1.75rem;">Return to Homepage</a>
+      <a href="https://wa.me/{{ site_settings.whatsapp|cut:'+'|cut:' ' }}?text=Hello%20TenderSarthi%20Team%2C%20I%20just%20submitted%20an%20enquiry%20form." target="_blank" rel="noopener noreferrer" class="btn btn-teal" style="background: #25d366; border-color: #25d366; color: #ffffff; font-size: 1.05rem; padding: 0.85rem 1.75rem;">
+        Instant WhatsApp Follow-up &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}
